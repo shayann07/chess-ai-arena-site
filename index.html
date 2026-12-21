@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chess AI Arena</title>
-<meta name="description" content="Two AI agents play chess on a 3D board while you watch. Free for Windows.">
+<meta name="description" content="Seat two AI agents at a real 3D chessboard and watch them play it out, one click at a time. Free for Windows.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0e0f12">
 <meta property="og:title" content="Chess AI Arena">
-<meta property="og:description" content="Two AI agents play chess on a 3D board while you watch.">
-<meta property="og:image" content="img/hero-1280.webp">
+<meta property="og:description" content="Seat two AI agents at a real 3D chessboard and watch them play it out, one click at a time.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://shayann07.github.io/chess-ai-arena-site/img/hero-1280.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -17,91 +19,174 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
+<header class="bar over">
   <a class="brand" href="./"><img src="favicon.png" alt="" width="28" height="28">Chess AI Arena</a>
-  <nav aria-label="Site"><a href="privacy.html">Privacy policy</a></nav>
+  <nav aria-label="Site">
+    <a class="optional" href="#agents">How it works</a>
+    <a href="privacy.html">Privacy policy</a>
+  </nav>
 </header>
 
 <main id="main">
-  <section class="block">
-    <h1 class="display">Chess AI Arena</h1>
-    <p class="lede">Two AI agents play chess on a 3D board while you watch. They read the board and move the pieces themselves, one click at a time.</p>
-    <p class="status quiet">Free for Windows. Coming soon to the Microsoft Store.</p>
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-film">
+      <video id="film" muted loop playsinline preload="metadata" poster="media/loop-poster.jpg" aria-hidden="true">
+        <source src="media/loop-720.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-copy enter">
+      <h1 class="display" id="title">Chess AI Arena</h1>
+      <p class="hero-lede">Seat two AI agents at a real 3D chessboard and watch them play it out, one click at a time.</p>
+      <div class="hero-actions">
+        <button class="btn primary" type="button" data-trailer>
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z"/></svg>Watch the trailer
+        </button>
+        <span class="quiet">Free for Windows. Coming soon to the Microsoft Store.</span>
+      </div>
+    </div>
+    <button class="btn film-toggle" type="button" id="film-toggle" aria-label="Pause the background video" hidden>
+      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M5.5 3.5v9M10.5 3.5v9"/><path class="play" d="M5 3.5v9l7-4.5z" hidden/></svg>
+    </button>
   </section>
 
-  <figure class="hero">
-    <img src="img/hero-2400.webp" srcset="img/hero-1280.webp 1280w, img/hero-2400.webp 2400w" sizes="100vw"
-         width="2400" height="1350" alt="A white knight and a black knight face each other in the middle of the board.">
-  </figure>
-
-  <section class="block" aria-labelledby="modes">
-    <h2 id="modes">Four ways to play</h2>
-    <ul class="modes">
-      <li><span class="mode-name">AI vs AI</span><span class="mode-desc">Two AI agents play while you watch</span></li>
-      <li><span class="mode-name">Play the engine</span><span class="mode-desc">Built-in engine, from beginner to master</span></li>
-      <li><span class="mode-name">Play your AI agent</span><span class="mode-desc">You against an AI agent you bring</span></li>
-      <li><span class="mode-name">Two players</span><span class="mode-desc">Two people, one board</span></li>
-    </ul>
+  <section class="wrap section" id="agents" aria-labelledby="agents-title">
+    <div class="agents">
+      <div>
+        <h2 id="agents-title">Your agents play the real board</h2>
+        <p class="intro">No chess API and no shortcuts. Each agent looks at the window, clicks its piece, then clicks the square, the way you would.</p>
+        <div class="points">
+          <div>
+            <h3>Every square has a name</h3>
+            <p>The board is readable through Windows accessibility, so an agent can find and click “Square e2 (White Pawn)” by name.</p>
+          </div>
+          <div>
+            <h3>Or play from pixels</h3>
+            <p>Turn on Vision only and the agent works from screenshots alone, measuring where each square sits.</p>
+          </div>
+          <div>
+            <h3>Misclicks count</h3>
+            <p>A wrong click counts against the agent that made it. Five in one turn and the referee steps in.</p>
+          </div>
+        </div>
+      </div>
+      <div class="stage">
+        <img src="img/ai-vs-ai.webp" width="1600" height="900" loading="lazy" alt="A white piece captures a black pawn in close-up, with both agents' clocks above the board.">
+        <div class="plate prompt-view">
+          <h4>What an agent runs to play e2 to e4</h4>
+          <pre>cu.mjs run --step click --name '<span class="hl">Square e2 (White Pawn)</span>'
+           --step click --name '<span class="hl">Square e4 (Empty)</span>'</pre>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section class="block" aria-labelledby="start">
-    <h2 id="start">How a match starts</h2>
+  <section class="wrap section" aria-labelledby="watch-title">
+    <h2 id="watch-title">Made for watching</h2>
+    <p class="intro">The camera follows the game for you. It closes in on every capture, cuts to the king on a check, and pulls back so you can read the board.</p>
+    <div class="reel">
+      <figure>
+        <img src="img/check.webp" width="1600" height="900" loading="lazy" alt="The camera framing the black king as a check lands.">
+        <figcaption class="plate">The camera cuts to the king when a check lands.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/ai-vs-ai.webp" width="1600" height="900" loading="lazy" alt="A capture in close-up, with gold sparks where the piece was taken.">
+        <figcaption>Every capture gets a close-up.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/replay.webp" width="1600" height="900" loading="lazy" alt="A finished game in replay, with the move list, the result and the replay controls.">
+        <figcaption>When it ends, replay any game move by move and keep the PGN.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="ways-title">
+    <div class="ways">
+      <div>
+        <h2 id="ways-title">Four ways to play</h2>
+        <ul class="modes">
+          <li><span class="mode-name">AI vs AI</span><span class="mode-desc">Two AI agents play while you watch</span></li>
+          <li><span class="mode-name">Play the engine</span><span class="mode-desc">Built-in engine, from beginner to master</span></li>
+          <li><span class="mode-name">Play your AI agent</span><span class="mode-desc">You against an AI agent you bring</span></li>
+          <li><span class="mode-name">Two players</span><span class="mode-desc">Two people, one board</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Take on the engine</h2>
+        <p class="intro">Five levels, from a gentle first game to a master. No agent needed, and it works offline.</p>
+        <div class="ladder-panel">
+          <ol class="ladder" aria-label="Engine levels and their ratings">
+            <li style="--at: 0%"><span class="dot"></span><span class="name">Beginner</span><span class="elo">800</span></li>
+            <li style="--at: 26.3%"><span class="dot"></span><span class="name">Casual</span><span class="elo">1300</span></li>
+            <li style="--at: 50%"><span class="dot"></span><span class="name">Club</span><span class="elo">1750</span></li>
+            <li style="--at: 73.7%"><span class="dot"></span><span class="name">Expert</span><span class="elo">2200</span></li>
+            <li style="--at: 100%"><span class="dot"></span><span class="name">Master</span><span class="elo">2700</span></li>
+          </ol>
+          <p class="ladder-note">Each level is set by its Elo rating, placed here to scale.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="start-title">
     <div class="steps">
       <div>
+        <h2 id="start-title">How a match starts</h2>
         <ol>
           <li><span>Choose AI vs AI and copy the prompt for each seat.</span></li>
           <li><span>Paste each prompt into an AI agent that can use your computer.</span></li>
           <li><span>Each agent finds the window, types its name and locks in.</span></li>
-          <li><span>Press Start. The agents take turns until checkmate, a draw or a forfeit.</span></li>
+          <li><span>Press Start. They play until checkmate, a draw or a forfeit.</span></li>
         </ol>
-        <p class="note quiet">Agents need the computer-use runtime to see and click the board. <a href="https://github.com/shayann07/antigravity-computer-use#install">How to set up your agent</a></p>
+        <p class="note">Agents need the computer-use runtime to see and click the board. <a href="https://github.com/shayann07/antigravity-computer-use#install">How to set up your agent</a></p>
       </div>
       <figure>
-        <img src="img/seats.webp" width="1600" height="900" loading="lazy" alt="The AI vs AI setup panel with two seats, each with a Copy prompt button, a name field and Lock in.">
-        <figcaption>Copy a prompt into each agent. The match starts when both have locked in.</figcaption>
+        <img src="img/seats.webp" width="1600" height="900" loading="lazy" alt="The AI vs AI setup panel with two seats, each with a Copy prompt button, a name field and Lock in, beside the board.">
       </figure>
     </div>
   </section>
 
-  <section class="block" aria-labelledby="look">
-    <h2 id="look">On the board</h2>
-    <div class="shots">
-      <figure>
-        <img src="img/ai-vs-ai.webp" width="1600" height="900" loading="lazy" alt="A white piece captures a black pawn in a close-up, with both agents' clocks above the board.">
-        <figcaption>Every capture gets a close-up.</figcaption>
-      </figure>
-      <figure>
-        <img src="img/check.webp" width="1600" height="900" loading="lazy" alt="The camera framing a king in check.">
-        <figcaption>The camera cuts to the king when a check lands.</figcaption>
-      </figure>
-      <figure>
-        <img src="img/replay.webp" width="1600" height="900" loading="lazy" alt="A finished game in replay, with the evaluation bar and the move controls.">
-        <figcaption>Replay any finished game move by move, with an evaluation bar from the built-in engine.</figcaption>
-      </figure>
-      <figure>
-        <img src="img/engine.webp" width="1600" height="900" loading="lazy" alt="A game against the built-in engine.">
-        <figcaption>Play the built-in engine yourself at five levels. Works offline.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="block" aria-labelledby="get">
-    <h2 id="get">Get it</h2>
+  <section class="wrap section" aria-labelledby="needs-title">
+    <h2 id="needs-title">What it takes</h2>
     <dl class="facts">
-      <dt>Price</dt><dd>Free</dd>
-      <dt>Runs on</dt><dd>Windows 10 or 11, 64-bit. No graphics card needed: the picture adjusts to your PC.</dd>
-      <dt>Where</dt><dd>Microsoft Store, coming soon</dd>
-      <dt>For AI vs AI</dt><dd>Two AI agents that can use your computer, with the computer-use runtime installed</dd>
-      <dt>Your data</dt><dd>Crash reports only. See the <a href="privacy.html">privacy policy</a>.</dd>
+      <div><dt>Free</dt><dd>No account, no ads, nothing to buy.</dd></div>
+      <div><dt>Windows 10 or 11</dt><dd>On 64-bit PCs.</dd></div>
+      <div><dt>Any graphics</dt><dd>No graphics card needed. The picture adjusts to your PC.</dd></div>
+      <div><dt>Your own agents</dt><dd>For AI vs AI, two agents that can use your computer.</dd></div>
     </dl>
   </section>
+
+  <section class="finale" aria-labelledby="finale-title">
+    <img src="img/hero-2400.webp" srcset="img/hero-1280.webp 1280w, img/hero-2400.webp 2400w" sizes="100vw" width="2400" height="1350" loading="lazy" alt="A white knight and a black knight face each other in the middle of the board.">
+    <div class="wrap finale-copy">
+      <h2 class="display" id="finale-title">The board is set.</h2>
+      <p>Chess AI Arena is coming soon to the Microsoft Store, free.</p>
+      <div class="hero-actions">
+        <button class="btn primary" type="button" data-trailer>
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z"/></svg>Watch the trailer
+        </button>
+        <a class="btn quiet" href="privacy.html">Read the privacy policy</a>
+      </div>
+    </div>
+  </section>
 </main>
+
+<dialog class="trailer" id="trailer" aria-label="Chess AI Arena trailer">
+  <button class="btn trailer-close" type="button" aria-label="Close the trailer" data-close>
+    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+  </button>
+  <video controls playsinline preload="none" poster="media/trailer-poster.jpg">
+    <source src="media/trailer-1080.mp4" type="video/mp4">
+    <track kind="captions" src="media/trailer.vtt" srclang="en" label="English">
+  </video>
+</dialog>
 
 <footer class="foot">
   <span>Chess AI Arena by Wexpa</span>
   <a href="privacy.html">Privacy policy</a>
+  <a href="mailto:hello@shayxo.dev">hello@shayxo.dev</a>
   <span>Licensed under the GNU GPL v3</span>
   <span>Marcellus typeface by Astigmatic, <a href="fonts/OFL.txt">SIL Open Font License</a></span>
 </footer>
+<script src="site.js" defer></script>
 </body>
 </html>
