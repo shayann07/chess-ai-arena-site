@@ -120,8 +120,12 @@ h3 { font: 400 calc(var(--d-sm) * var(--ui-scale)) / 1.25 var(--font-display); }
 
 /* ---------- Hero: the app's menu, with a real match playing on the board beside it ---------- */
 .hero { position: relative; min-height: min(100svh, 1000px); display: grid; align-items: center; overflow: hidden; isolation: isolate; }
-.hero-film { position: absolute; inset: -7% 0; z-index: -2; } /* taller than the hero, so the match's own HUD edges fall outside */
-.hero-film video, .hero-film img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+.hero-film { position: absolute; inset: 0; z-index: -2; background: var(--basalt); }
+.hero-film > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.board-still { object-fit: cover; object-position: 62% 50%; }
+/* The game's menu scene (hero.js) replaces the still once its first frame is drawn. */
+.board-canvas { display: block; opacity: 0; transition: opacity var(--dur-slow) var(--ease-out); }
+.hero-film.live .board-canvas { opacity: 1; }
 /* The menu's left shadow and the app's vignette, so the title sits on dark and the board stays lit. */
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;

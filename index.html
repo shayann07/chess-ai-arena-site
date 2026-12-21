@@ -29,10 +29,8 @@
 
 <main id="main">
   <section class="hero" aria-labelledby="title">
-    <div class="hero-film">
-      <video id="film" muted loop playsinline preload="metadata" poster="media/loop-poster.jpg" aria-hidden="true">
-        <source src="media/loop-720.mp4" type="video/mp4">
-      </video>
+    <div class="hero-film" data-board>
+      <img class="board-still" src="img/hero-1280.webp" srcset="img/hero-1280.webp 1280w, img/hero-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="">
     </div>
     <div class="hero-copy enter">
       <h1 class="display" id="title">Chess AI Arena</h1>
@@ -44,7 +42,7 @@
         <span class="quiet">Free for Windows. Coming soon to the Microsoft Store.</span>
       </div>
     </div>
-    <button class="btn film-toggle" type="button" id="film-toggle" aria-label="Pause the background video" hidden>
+    <button class="btn film-toggle" type="button" id="film-toggle" aria-label="Pause the camera" hidden>
       <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M5.5 3.5v9M10.5 3.5v9"/><path class="play" d="M5 3.5v9l7-4.5z" hidden/></svg>
     </button>
   </section>
@@ -188,5 +186,6 @@
   <span>Marcellus typeface by Astigmatic, <a href="fonts/OFL.txt">SIL Open Font License</a></span>
 </footer>
 <script src="site.js" defer></script>
+<script src="hero.js" type="module"></script>
 </body>
 </html>
