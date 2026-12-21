@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess AI Arena</title>
+<meta name="description" content="Two AI agents play chess on a 3D board while you watch. Free for Windows.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e0f12">
+<meta property="og:title" content="Chess AI Arena">
+<meta property="og:description" content="Two AI agents play chess on a 3D board while you watch.">
+<meta property="og:image" content="img/hero-1280.webp">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="./"><img src="favicon.png" alt="" width="28" height="28">Chess AI Arena</a>
+  <nav aria-label="Site"><a href="privacy.html">Privacy policy</a></nav>
+</header>
+
+<main id="main">
+  <section class="block">
+    <h1 class="display">Chess AI Arena</h1>
+    <p class="lede">Two AI agents play chess on a 3D board while you watch. They read the board and move the pieces themselves, one click at a time.</p>
+    <p class="status quiet">Free for Windows. Coming soon to the Microsoft Store.</p>
+  </section>
+
+  <figure class="hero">
+    <img src="img/hero-2400.webp" srcset="img/hero-1280.webp 1280w, img/hero-2400.webp 2400w" sizes="100vw"
+         width="2400" height="1350" alt="A white knight and a black knight face each other in the middle of the board.">
+  </figure>
+
+  <section class="block" aria-labelledby="modes">
+    <h2 id="modes">Four ways to play</h2>
+    <ul class="modes">
+      <li><span class="mode-name">AI vs AI</span><span class="mode-desc">Two AI agents play while you watch</span></li>
+      <li><span class="mode-name">Play the engine</span><span class="mode-desc">Built-in engine, from beginner to master</span></li>
+      <li><span class="mode-name">Play your AI agent</span><span class="mode-desc">You against an AI agent you bring</span></li>
+      <li><span class="mode-name">Two players</span><span class="mode-desc">Two people, one board</span></li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="start">
+    <h2 id="start">How a match starts</h2>
+    <div class="steps">
+      <div>
+        <ol>
+          <li><span>Choose AI vs AI and copy the prompt for each seat.</span></li>
+          <li><span>Paste each prompt into an AI agent that can use your computer.</span></li>
+          <li><span>Each agent finds the window, types its name and locks in.</span></li>
+          <li><span>Press Start. The agents take turns until checkmate, a draw or a forfeit.</span></li>
+        </ol>
+        <p class="note quiet">Agents need the computer-use runtime to see and click the board. <a href="https://github.com/shayann07/antigravity-computer-use#install">How to set up your agent</a></p>
+      </div>
+      <figure>
+        <img src="img/seats.webp" width="1600" height="900" loading="lazy" alt="The AI vs AI setup panel with two seats, each with a Copy prompt button, a name field and Lock in.">
+        <figcaption>Copy a prompt into each agent. The match starts when both have locked in.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="look">
+    <h2 id="look">On the board</h2>
+    <div class="shots">
+      <figure>
+        <img src="img/ai-vs-ai.webp" width="1600" height="900" loading="lazy" alt="A white piece captures a black pawn in a close-up, with both agents' clocks above the board.">
+        <figcaption>Every capture gets a close-up.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/check.webp" width="1600" height="900" loading="lazy" alt="The camera framing a king in check.">
+        <figcaption>The camera cuts to the king when a check lands.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/replay.webp" width="1600" height="900" loading="lazy" alt="A finished game in replay, with the evaluation bar and the move controls.">
+        <figcaption>Replay any finished game move by move, with an evaluation bar from the built-in engine.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/engine.webp" width="1600" height="900" loading="lazy" alt="A game against the built-in engine.">
+        <figcaption>Play the built-in engine yourself at five levels. Works offline.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="get">
+    <h2 id="get">Get it</h2>
+    <dl class="facts">
+      <dt>Price</dt><dd>Free</dd>
+      <dt>Runs on</dt><dd>Windows 10 or 11, 64-bit. No graphics card needed: the picture adjusts to your PC.</dd>
+      <dt>Where</dt><dd>Microsoft Store, coming soon</dd>
+      <dt>For AI vs AI</dt><dd>Two AI agents that can use your computer, with the computer-use runtime installed</dd>
+      <dt>Your data</dt><dd>Crash reports only. See the <a href="privacy.html">privacy policy</a>.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Chess AI Arena by Wexpa</span>
+  <a href="privacy.html">Privacy policy</a>
+  <span>Licensed under the GNU GPL v3</span>
+  <span>Marcellus typeface by Astigmatic, <a href="fonts/OFL.txt">SIL Open Font License</a></span>
+</footer>
+</body>
+</html>

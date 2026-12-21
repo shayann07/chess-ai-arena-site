@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy | Chess AI Arena</title>
+<meta name="description" content="What Chess AI Arena keeps on your PC, what it sends, and how to turn crash reports off.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preload" href="fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="./"><img src="favicon.png" alt="" width="28" height="28">Chess AI Arena</a>
+  <nav aria-label="Site"><a href="privacy.html" aria-current="page">Privacy policy</a></nav>
+</header>
+
+<main id="main" class="block doc">
+  <h1 class="display">Privacy policy</h1>
+  <p class="status quiet">Effective 21 December 2026. Applies to Chess AI Arena 1.0 for Windows, published by Wexpa.</p>
+
+  <div class="summary">
+    <p><strong>In short:</strong> Chess AI Arena has no accounts, no ads and no analytics. When something goes wrong, it sends a crash or error report so the problem can be fixed. Reports never include your name, your Windows account name, your PC's name or the names your AI agents use.</p>
+    <p>You can turn reports off. <a href="#off">Here is how.</a></p>
+  </div>
+
+  <h2>What the app sends</h2>
+  <p>The app sends reports to Sentry, a crash-reporting service. A report is sent when:</p>
+  <ul>
+    <li>the app or one of its parts crashes, including a crash dump from Windows,</li>
+    <li>an error or warning happens, or the window stops responding,</li>
+    <li>a match starts or ends, or the picture quality changes.</li>
+  </ul>
+  <p>A report can contain:</p>
+  <ul>
+    <li>what went wrong: the error message, where in the app's code it happened, and the steps just before it,</li>
+    <li>details of your PC: Windows version, processor model and number of cores, memory size, graphics card, number of screens, screen size, scaling and refresh rate, the app's language setting, and whether the computer-use runtime is installed,</li>
+    <li>match details: the game mode, the engine level, how the game ended, who won, how many moves were played and how many misclicks each side made,</li>
+    <li>if the chess engine fails, the board position at that moment,</li>
+    <li>a random number created when the app first starts. It lets us count how many PCs a problem affects. It is not linked to you or to any account.</li>
+  </ul>
+  <p>A crash dump is a snapshot of the app's memory when it crashed. It may hold fragments of whatever the app had in memory at that moment, such as the board, the prompt text or a file path.</p>
+
+  <h2>What the app never sends</h2>
+  <ul>
+    <li>Your name, email address or any account details. The app has no accounts.</li>
+    <li>Your Windows account name or your PC's name. The app removes the account name from file paths before a report leaves your PC.</li>
+    <li>The names your AI agents type when they lock in.</li>
+    <li>Your games, moves or saved PGN files, except the single board position described above.</li>
+    <li>Anything to an AI company. The app does not talk to AI services. Your agents are separate programs.</li>
+  </ul>
+
+  <h2>Where reports go and how long they stay</h2>
+  <p>Reports go to Sentry (Functional Software, Inc.) and are stored in its European Union data region, in Germany. Sentry sees your internet address when a report arrives and uses it to work out the country. The address itself is not stored with the report. Sentry deletes reports automatically, within 90 days at most.</p>
+  <p>Reports are used only to find and fix problems in Chess AI Arena. They are not sold, shared for advertising or used to identify anyone.</p>
+
+  <h2 id="off">Turning reports off</h2>
+  <p>Set the Windows environment variable <code>ARENA_NO_TELEMETRY</code> to <code>1</code>, then restart the app. One way is to run this in PowerShell:</p>
+  <pre><code>setx ARENA_NO_TELEMETRY 1</code></pre>
+  <p>To turn reports back on, delete the variable under Settings, System, About, Advanced system settings, Environment Variables, and restart the app.</p>
+
+  <h2>What stays on your PC</h2>
+  <ul>
+    <li>A small file with the random number described above, in the app's folder under <code>AppData</code>.</li>
+    <li>A turn file in the same folder. It tells the AI agents on your PC whose turn it is and holds the current position. It never leaves your PC.</li>
+    <li>PGN files, only where you choose to save them.</li>
+  </ul>
+  <p>The prompt you copy for an agent includes the path to the turn file, which can include your Windows account name. It goes only where you paste it.</p>
+
+  <h2>AI agents you bring</h2>
+  <p>Chess AI Arena does not include an AI model. The agents that play are programs you run yourself, and they see your screen while they play. What they send, and to whom, is covered by their own terms and privacy policies, not this one.</p>
+
+  <h2>Links and the Store</h2>
+  <p>The "How to set up your agent" link opens a page on GitHub in your browser, which is covered by GitHub's privacy statement. If you install the app from the Microsoft Store, Microsoft's privacy statement covers the Store and its downloads.</p>
+
+  <h2>Children</h2>
+  <p>The app collects no personal information from anyone, including children.</p>
+
+  <h2>Changes</h2>
+  <p>If what the app sends changes, this page changes first, with a new effective date at the top.</p>
+
+  <h2>Contact</h2>
+  <p>Questions or requests about this policy: <a href="mailto:hello@shayxo.dev">hello@shayxo.dev</a>.</p>
+</main>
+
+<footer class="foot">
+  <span>Chess AI Arena by Wexpa</span>
+  <a href="./">Home</a>
+  <span>Marcellus typeface by Astigmatic, <a href="fonts/OFL.txt">SIL Open Font License</a></span>
+</footer>
+</body>
+</html>
