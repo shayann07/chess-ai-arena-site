@@ -213,6 +213,12 @@ h3 { font: 400 calc(var(--d-sm) * var(--ui-scale)) / 1.25 var(--font-display); }
 .facts dt { font: 400 calc(var(--d-sm) * var(--ui-scale)) / 1.25 var(--font-display); }
 .facts dd { margin-top: var(--s2); color: var(--pewter); font-size: calc(var(--t-md) * var(--ui-scale)); }
 
+/* ---------- Questions: the facts pattern, stacked ---------- */
+.faq { margin-top: var(--s6); border-top: 1px solid var(--line); }
+.faq div { padding: var(--s5) 0; border-bottom: 1px solid var(--line); }
+.faq dt { font: 400 calc(var(--d-sm) * var(--ui-scale)) / 1.25 var(--font-display); }
+.faq dd { margin-top: var(--s2); color: var(--pewter); max-width: 40em; text-wrap: pretty; }
+
 /* ---------- Closing: the two knights, face to face ---------- */
 .finale { margin-top: var(--section); position: relative; isolation: isolate; border-top: 1px solid var(--brass-line); }
 /* The knights keep the frame; the words sit on the board's near edge, under them. */

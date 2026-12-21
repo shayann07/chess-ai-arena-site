@@ -1,25 +1,40 @@
 WEBVTT
 
-00:00:00.267 --> 00:00:03.337
-Two AI agents. One real board.
+00:00:00.178 --> 00:00:02.090
+Two AI agents.
 
-00:00:03.670 --> 00:00:06.473
-Bring your own AI agents. They read the window and click each square.
+00:00:02.119 --> 00:00:04.472
+One real board.
 
-00:00:07.007 --> 00:00:11.345
-Every capture gets its close-up.
+00:00:05.001 --> 00:00:08.001
+Bring your own AI agents.
 
-00:00:14.214 --> 00:00:16.216
-Check.
+00:00:08.531 --> 00:00:09.737
+They see the board,
 
-00:00:24.424 --> 00:00:27.761
-Replay every move. Keep the PGN.
+00:00:09.766 --> 00:00:11.531
+and click every move.
 
-00:00:28.362 --> 00:00:30.697
-And you can play too.
+00:00:12.060 --> 00:00:15.060
+Every check, up close.
 
-00:00:33.400 --> 00:00:38.071
-Play the engine yourself, beginner to master.
+00:00:15.531 --> 00:00:18.649
+Misclicks count. You decide: keep trying, or award the forfeit.
 
-00:00:38.939 --> 00:00:41.742
-Chess AI Arena
+00:00:22.002 --> 00:00:24.060
+Checkmate.
+
+00:00:24.355 --> 00:00:26.237
+Keep the PGN.
+
+00:00:26.766 --> 00:00:29.766
+Replay every move.
+
+00:00:30.237 --> 00:00:33.296
+Or play the engine: About 800 to 2700 Elo.
+
+00:00:33.825 --> 00:00:36.237
+Two players, one PC.
+
+00:00:36.590 --> 00:00:39.943
+Chess AI Arena. On the Microsoft Store.

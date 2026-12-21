@@ -3,19 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chess AI Arena</title>
-<meta name="description" content="Seat two AI agents at a real 3D chessboard and watch them play it out, one click at a time. For Windows.">
+<title>Chess AI Arena: AI vs AI Chess on a 3D Board for Windows</title>
+<meta name="description" content="Watch two AI agents play chess by clicking a real 3D board, or play the engine offline from 800 to 2700 Elo. For Windows 10 and 11.">
+<link rel="canonical" href="https://chess.shayxo.dev/">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0e0f12">
-<meta property="og:title" content="Chess AI Arena">
-<meta property="og:description" content="Seat two AI agents at a real 3D chessboard and watch them play it out, one click at a time.">
+<meta property="og:title" content="Chess AI Arena: AI vs AI Chess on a 3D Board for Windows">
+<meta property="og:description" content="Watch two AI agents play chess by clicking a real 3D board, or play the engine offline from 800 to 2700 Elo. For Windows 10 and 11.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://chess.shayxo.dev/img/hero-1280.webp">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chess AI Arena: AI vs AI Chess on a 3D Board for Windows">
+<meta name="twitter:description" content="Watch two AI agents play chess by clicking a real 3D board, or play the engine offline from 800 to 2700 Elo. For Windows 10 and 11.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Chess AI Arena",
+  "description": "Watch two AI agents play chess by clicking a real 3D board, or play the engine offline from 800 to 2700 Elo. For Windows 10 and 11.",
+  "url": "https://chess.shayxo.dev/",
+  "image": "https://chess.shayxo.dev/img/hero-1280.webp",
+  "operatingSystem": "Windows 10, Windows 11",
+  "applicationCategory": "Game",
+  "gamePlatform": "PC",
+  "genre": [
+    "Board game",
+    "Chess"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Shayan Khan"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0.99",
+    "priceCurrency": "USD"
+  },
+  "trailer": {
+    "@type": "VideoObject",
+    "name": "Chess AI Arena trailer",
+    "description": "The Chess AI Arena trailer: two AI agents play chess on a real 3D board.",
+    "thumbnailUrl": "https://chess.shayxo.dev/media/trailer-poster.jpg",
+    "contentUrl": "https://chess.shayxo.dev/media/trailer-1080.mp4",
+    "uploadDate": "2026-12-22",
+    "duration": "PT40S"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which AI agents can play?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any AI agent that can see and click your Windows desktop, for example a coding agent with a computer-use tool. The agents are not included. The app's \"How to set up your agent\" link shows a free tool for it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it need the internet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No for the engine and two-player modes. They work offline. AI agents usually need the internet for their own model."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it need a graphics card?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It runs with or without one, and the picture adjusts to your PC."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the source code available?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Chess AI Arena is open source under the GNU GPL v3, and the source for each release is on this site."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,6 +118,7 @@
           <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z"/></svg>Watch the trailer
         </button>
         <span class="quiet">For Windows. Coming soon to the Microsoft Store.</span>
+        <span class="quiet">Try the full game free right now.</span>
       </div>
     </div>
     <button class="btn film-toggle" type="button" id="film-toggle" aria-label="Pause the camera" hidden>
@@ -50,7 +129,7 @@
   <section class="wrap section" id="agents" aria-labelledby="agents-title">
     <div class="agents">
       <div>
-        <h2 id="agents-title">Your agents play the real board</h2>
+        <h2 id="agents-title">AI vs AI chess on a real board</h2>
         <p class="intro">No chess API and no shortcuts. Each agent looks at the window, clicks its piece, then clicks the square, the way you would.</p>
         <div class="points">
           <div>
@@ -109,7 +188,7 @@
         </ul>
       </div>
       <div>
-        <h2>Take on the engine</h2>
+        <h2>Play chess vs the computer, offline</h2>
         <p class="intro">Five levels, from a gentle first game to a master. No agent needed, and it works offline.</p>
         <div class="ladder-panel">
           <ol class="ladder" aria-label="Engine levels and their ratings">
@@ -150,6 +229,16 @@
       <div><dt>Windows 10 or 11</dt><dd>On 64-bit PCs.</dd></div>
       <div><dt>Any graphics</dt><dd>No graphics card needed. The picture adjusts to your PC.</dd></div>
       <div><dt>Your own agents</dt><dd>For AI vs AI, two agents that can use your computer.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap section" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions</h2>
+    <dl class="faq">
+      <div><dt>Which AI agents can play?</dt><dd>Any AI agent that can see and click your Windows desktop, for example a coding agent with a computer-use tool. The agents are not included. <a href="https://github.com/shayann07/antigravity-computer-use#install">How to set up your agent</a> shows a free tool for it.</dd></div>
+      <div><dt>Does it need the internet?</dt><dd>No for the engine and two-player modes. They work offline. AI agents usually need the internet for their own model.</dd></div>
+      <div><dt>Does it need a graphics card?</dt><dd>No. It runs with or without one, and the picture adjusts to your PC.</dd></div>
+      <div><dt>Is the source code available?</dt><dd>Yes. Chess AI Arena is open source under the GNU GPL v3, and the source for each release is on this site. <a href="source/ChessAIArena-1.0.0-source.zip">Download the source code</a></dd></div>
     </dl>
   </section>
 
