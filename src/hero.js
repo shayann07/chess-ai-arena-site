@@ -18,15 +18,30 @@ const START_ANGLE = 0.5;
 const SHIFT = 0.26;
 const SHIFT_MIN_WIDTH = 760;
 
+// The hero sits behind a dark gradient, so the game's top picture (twice the pixels, 4096
+// shadows) buys nothing here: the page starts at 'medium' at best, a phone one step lower.
+const BEST = TIERS.findIndex((t) => t.name === 'medium');
+// While the page scrolls the orbit holds still, so scrolling never waits on the graphics card.
+const SCROLL_REST_MS = 150;
+
 const host = document.querySelector('[data-board]');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const gpu = host ? probeRenderer() : null;
-if (host && gpu !== null) start(host, gpu);
+if (host) whenIdle(() => {
+  const gpu = probeRenderer();
+  if (gpu !== null) start(host, gpu);
+});
 
-function start(host, gpu) {
-  // A phone draws one step lower than a PC with the same graphics would.
+// Building the scene takes a few hundred milliseconds of the page's time, so it waits until
+// the page has loaded and has nothing else to do. The still picture shows until then.
+function whenIdle(run) {
+  const later = () => ('requestIdleCallback' in window ? requestIdleCallback(run, { timeout: 1500 }) : setTimeout(run, 200));
+  if (document.readyState === 'complete') later();
+  else addEventListener('load', later, { once: true });
+}
+
+async function start(host, gpu) {
   const phone = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 700;
-  let level = Math.min(LOWEST, firstLevel(gpu) + (phone ? 1 : 0));
+  let level = Math.min(LOWEST, Math.max(BEST, firstLevel(gpu)) + (phone ? 1 : 0));
   const tier = () => TIERS[level];
 
   const canvas = document.createElement('canvas');
@@ -96,11 +111,21 @@ function start(host, gpu) {
   rig.shift.snap(rig.shift.goal);
   new ResizeObserver(resize).observe(host);
 
+  // ?perf on the address records each drawn frame (gap since the last one, time spent drawing).
+  const perf = new URLSearchParams(location.search).has('perf') ? (window.__hero = { frames: [], level: () => TIERS[level].name, ratio: () => renderer.getPixelRatio() }) : null;
+  let lastDrawn = 0;
   function draw(dt) {
+    const t0 = performance.now();
     rig.update(dt, width, height, reduced.matches);
     hall.update(dt, !reduced.matches);
     if (tier().post) post.render(dt);
     else renderer.render(scene, camera);
+    if (perf) {
+      renderer.getContext().finish(); // count the graphics card's work too, not only the queueing
+      const t1 = performance.now();
+      perf.frames.push([lastDrawn ? t0 - lastDrawn : 0, t1 - t0]);
+      lastDrawn = t0;
+    }
   }
 
   // Runs only while the hero is on screen and the tab is open.
@@ -138,8 +163,14 @@ function start(host, gpu) {
   toggle?.addEventListener('click', () => { paused = !paused; showToggle(); setRunning(); });
   document.addEventListener('trailer:open', () => { behindTrailer = true; setRunning(); });
   document.addEventListener('trailer:close', () => { behindTrailer = false; setRunning(); });
+  let scrolling = 0;
+  addEventListener('scroll', () => {
+    clearTimeout(scrolling);
+    scrolling = setTimeout(() => { scrolling = 0; setRunning(); }, SCROLL_REST_MS);
+    setRunning();
+  }, { passive: true });
   function setRunning() {
-    const want = visible && !document.hidden && !reduced.matches && !paused && !behindTrailer;
+    const want = visible && !document.hidden && !reduced.matches && !paused && !behindTrailer && !scrolling;
     if (want === running) return;
     running = want;
     last = 0;
@@ -152,6 +183,8 @@ function start(host, gpu) {
   new ResizeObserver(() => { if (!running) { aim(); draw(0); } }).observe(host);
 
   aim();
+  // Shaders compile on the graphics driver's own threads where it can, instead of freezing the page.
+  await renderer.compileAsync(scene, camera).catch(() => {});
   draw(1 / 60);
   host.appendChild(canvas);
   requestAnimationFrame(() => host.classList.add('live')); // the still picture fades into the live board
