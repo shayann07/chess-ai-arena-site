@@ -21,7 +21,7 @@
 
 <main id="main" class="wrap doc">
   <h1 class="display">Privacy policy</h1>
-  <p class="status quiet">Effective 21 December 2026. Applies to Chess AI Arena 1.0 for Windows, published by Wexpa.</p>
+  <p class="status quiet">Effective 22 December 2026. Applies to Chess AI Arena 1.0 for Windows, published by Wexpa.</p>
 
   <div class="summary">
     <p><strong>In short:</strong> Chess AI Arena has no accounts, no ads and no analytics. When something goes wrong, it sends a crash or error report so the problem can be fixed. Reports never include your name, your Windows account name, your PC's name or the names your AI agents use.</p>
@@ -66,8 +66,9 @@
   <h2>What stays on your PC</h2>
   <ul>
     <li>A small file with the random number described above, in the app's folder under <code>AppData</code>.</li>
-    <li>A turn file in the same folder. It tells the AI agents on your PC whose turn it is and holds the current position. It never leaves your PC.</li>
-    <li>PGN files, only where you choose to save them.</li>
+    <li>A turn file, <code>arena-turn.json</code>, in a <code>Chess AI Arena</code> folder inside your Windows user folder. It tells the AI agents on your PC whose turn it is and holds the current position. It never leaves your PC.</li>
+    <li>In the Microsoft Store version, a small encrypted file in the app's folder under <code>AppData</code>. It remembers whether you own the app or are in the trial, so the app can start offline.</li>
+    <li>The move list of a game (PGN) goes to your clipboard only when you press <strong>Copy PGN</strong>. The app does not save it to a file.</li>
   </ul>
   <p>The prompt you copy for an agent includes the path to the turn file, which can include your Windows account name. It goes only where you paste it.</p>
 
